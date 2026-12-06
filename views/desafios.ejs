@@ -1,0 +1,35 @@
+<%
+// Dados provisórios (iguais aos do HTML antigo). Na Parte 9 virão do banco
+// via res.render('desafios', { desafios }) e este bloco some.
+const desafios = locals.desafios || [
+    { materia: 'Matemática', titulo: 'Funções de 1º Grau',   descricao: 'Resolva 10 questões.',                            dificuldade: 'Média',   prazo: '2 dias' },
+    { materia: 'Geografia',  titulo: 'Listagem de países',   descricao: 'Produzir uma lista de países que falam inglês',   dificuldade: 'Difícil', prazo: '1 semana' },
+];
+%>
+<%- include('partials/head', { titulo: 'Desafios', css: 'desafios' }) %>
+<body>
+    <%- include('partials/header', { menu: 'desafios', ativo: '/desafios' }) %>
+
+    <main class="container">
+        <div class="header-section">
+            <h2>Quadro de Missões</h2>
+        </div>
+
+        <div class="challenges-grid">
+            <% desafios.forEach((d) => { %>
+            <div class="card challenge-card">
+                <div class="chal-header">
+                    <span class="badge"><%= d.materia %></span>
+                </div>
+                <h3><%= d.titulo %></h3>
+                <p><%= d.descricao %></p>
+                <div class="chal-meta">
+                    <span>Dificuldade: <%= d.dificuldade %></span>
+                    <span>Prazo: <%= d.prazo %></span>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>

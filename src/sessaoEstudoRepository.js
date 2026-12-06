@@ -1,7 +1,3 @@
-// ============================================================
-// sessaoEstudoRepository.js
-// ============================================================
-
 const db = require('./conexao');
 
 const sessaoEstudoRepository = {

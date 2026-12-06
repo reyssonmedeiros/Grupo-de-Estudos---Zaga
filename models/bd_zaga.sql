@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS Usuario (
   nascimento  DATE         NOT NULL,
   email       VARCHAR(100) NOT NULL UNIQUE,
   senha       VARCHAR(255) NOT NULL,
-  foto        VARCHAR(255)
+  foto        VARCHAR(255),
+  bio         VARCHAR(500)
 );
 
 CREATE TABLE IF NOT EXISTS Grupo (
@@ -20,7 +21,7 @@ CREATE TABLE IF NOT EXISTS Grupo (
   FOREIGN KEY (idcriador) REFERENCES Usuario(iduser)
 );
 
-CREATE TABLE Membro (
+CREATE TABLE IF NOT EXISTS Membro (
   id       INT         AUTO_INCREMENT PRIMARY KEY,
   idgrupo  INT         NOT NULL,
   idmembro INT         NOT NULL,

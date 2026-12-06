@@ -2,8 +2,11 @@
   "name": "grupo-de-estudos---zaga",
   "version": "1.0.0",
   "description": "\"# Grupo-de-Estudos---Zaga\"",
-  "main": "formularios.js",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:repos": "node src/index.test.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -19,7 +22,13 @@
   },
   "homepage": "https://github.com/reyssonmedeiros/Grupo-de-Estudos---Zaga#readme",
   "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.4.2",
+    "ejs": "^7.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
     "mysql2": "^3.23.0"
   }
 }

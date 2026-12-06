@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galera da Zaga - <%= titulo %></title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/styles/<%= css %>.css">
+    
+    <% if (locals.validar) { %>
+    <script src="/validacoes.js" defer></script>
+    <script src="/formularios.js" defer></script>
+    <% } %>
+
+    <% (locals.scripts || []).forEach((nome) => { %>
+    <script src="/js/<%= nome %>.js" defer></script>
+    <% }) %>
+</head>

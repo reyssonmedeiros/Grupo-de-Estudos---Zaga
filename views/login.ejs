@@ -1,14 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galera da Zaga - Login</title>
-    <link rel="stylesheet" href="styles/login.css">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <script src="validacoes.js" defer></script>
-    <script src="formularios.js" defer></script>
-</head>
+<%- include('partials/head', { titulo: 'Login', css: 'login', validar: true, scripts: ['auth'] }) %>
+
 <body>
 
     <main class="login-page">
@@ -20,14 +11,11 @@
                 <div class="brand">
                     <h1>Galera da Zaga</h1>
 
-                    <nav>
-                        <a href="index.html">Início</a>
-                        <a href="cadastro.html">Cadastro</a>
-                    </nav>
+                    <%- include('partials/nav', { menu: 'login' }) %>
                 </div>
 
                 <div class="image-container">
-                    <img src="styles/images/AcademiadePlataoAristoteles.jpg" alt="Imagem de apresentação">
+                    <img src="/styles/images/AcademiadePlataoAristoteles.jpg" alt="Imagem de apresentação">
                 </div>
 
             </div>
@@ -46,19 +34,21 @@
                     Acesse sua conta para continuar.
                 </p>
 
-                <form action="aluno.html" id="formLogin">
+                <form method="post" action="#" id="formLogin">
 
                     <div class="input-group">
                         <label for="loginEmail">E-mail</label>
-                        <input id="loginEmail" type="email">
+                        <input id="loginEmail" name="email" type="email" autocomplete="username">
                         <span id="loginEmailErro" class="erro"></span>
                     </div>
 
                     <div class="input-group">
                         <label for="loginSenha">Senha</label>
-                        <input id="loginSenha" type="password">
+                        <input id="loginSenha" name="senha" type="password" autocomplete="current-password">
                         <span id="loginSenhaErro" class="erro"></span>
                     </div>
+                    
+                    <span id="loginFormErro" class="erro" role="alert"></span>
 
                     <button class="btn-login">
                         Entrar

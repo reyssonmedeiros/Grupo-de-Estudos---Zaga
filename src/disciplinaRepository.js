@@ -1,7 +1,3 @@
-// ============================================================
-// disciplinaRepository.js
-// ============================================================
-
 const db = require('./conexao');
 
 const disciplinaRepository = {

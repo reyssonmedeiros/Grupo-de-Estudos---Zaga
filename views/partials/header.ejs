@@ -1,0 +1,7 @@
+<header>
+    <div class="logo">Galera da Zaga</div>
+    <%- include('nav', { menu: locals.menu, ativo: locals.ativo }) %>
+</header>
+<% if (locals.usuario) { %>
+<script src="/js/sair.js" defer></script>
+<% } %>

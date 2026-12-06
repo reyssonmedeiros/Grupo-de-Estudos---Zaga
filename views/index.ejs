@@ -1,22 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galera da Zaga - Início</title>
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="stylesheet" href="styles/index.css">
-</head>
+<%- include('partials/head', { titulo: 'Início', css: 'index' }) %>
 <body>
 
-    <header>
-        <div class="logo">Galera da Zaga</div>
-        <nav>
-            <a href="index.html" class="active">Início</a>
-            <a href="cadastro.html">Cadastro</a>
-            <a href="login.html">Entrar</a>
-        </nav>
-    </header>
+    <%- include('partials/header', { menu: 'inicio', ativo: '/' }) %>
+
 
     <!-- ==============================
          SEÇÃO 1: HERO
@@ -163,7 +149,7 @@
 
             </div><!-- /avatars-row -->
 
-            <a href="cadastro.html" class="btn btn-primary hero-story__cta">
+            <a href="/cadastro" class="btn btn-primary hero-story__cta">
                 Completar o grupo
             </a>
 
@@ -426,7 +412,7 @@
                         interrogação que está esperando por você. A história só
                         vai estar completa quando você entrar.
                     </p>
-                    <a href="cadastro.html" class="btn btn-primary timeline__btn">
+                    <a href="/cadastro" class="btn btn-primary timeline__btn">
                         Entrar na história
                     </a>
                 </div>
@@ -448,8 +434,8 @@
                 Faltava apenas um."
             </blockquote>
             <div class="cta-final__actions">
-                <a href="cadastro.html" class="btn btn-primary">Criar minha conta</a>
-                <a href="login.html" class="btn btn-outline">Já tenho conta</a>
+                <a href="/cadastro" class="btn btn-primary">Criar minha conta</a>
+                <a href="/login" class="btn btn-outline">Já tenho conta</a>
             </div>
             <div class="cta-final__stats">
                 <div class="stat-box"><h3>328</h3><span>Alunos</span></div>
@@ -459,7 +445,6 @@
         </div>
     </section>
 
-</body>
 <div class="splash" aria-hidden="true">
 
   <!-- Fase 1: logo / nome -->
@@ -562,4 +547,6 @@
   <div class="splash__end-line"></div>
 
 </div><!-- /splash -->
+
+</body>
 </html>

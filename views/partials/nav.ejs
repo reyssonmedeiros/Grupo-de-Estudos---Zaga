@@ -1,0 +1,22 @@
+<%
+const menus = {
+    inicio:    [['/', 'Início'], ['/cadastro', 'Cadastro'], ['/login', 'Entrar']],
+    cadastro:  [['/', 'Início'], ['/cadastro', 'Cadastro']],
+    login:     [['/', 'Início'], ['/cadastro', 'Cadastro']],
+    perfil:    [['/', 'Início'], ['/aluno', 'Perfil'], ['/grupos', 'Grupos']],
+    forum:     [['/', 'Início'], ['/aluno', 'Perfil'], ['/grupos', 'Grupos'], ['/forum', 'Fórum']],
+    desafios:  [['/', 'Início'], ['/aluno', 'Perfil'], ['/grupos', 'Grupos'], ['/desafios', 'Desafios']],
+};
+const logado = Boolean(locals.usuario);
+// Quem já entrou não vê "Cadastro/Entrar" na página inicial: vê o menu de usuário.
+const chave = (logado && locals.menu === 'inicio') ? 'perfil' : locals.menu;
+const itens = menus[chave] || [];
+%>
+<nav>
+    <% itens.forEach(([href, texto]) => { %>
+    <a href="<%= href %>"<%- href === locals.ativo ? ' class="active"' : '' %>><%= texto %></a>
+    <% }) %>
+    <% if (logado) { %>
+    <a href="#" data-sair>Sair</a>
+    <% } %>
+</nav>

@@ -1,6 +1,7 @@
 document.getElementById('nome').addEventListener('blur', () => {
     validarCampoObrigatorio("nome", "nomeErro", "Digite seu nome");
 });
+
 document.getElementById('nome').addEventListener('input', () => {
     validarCampoObrigatorio("nome", "nomeErro", "Digite seu nome");
 });
@@ -8,6 +9,7 @@ document.getElementById('nome').addEventListener('input', () => {
 document.getElementById('email').addEventListener('blur', () => {
     validarEmail("email", "emailErro", "Digite um email válido");
 });
+
 document.getElementById('email').addEventListener('input', () => {
     validarEmail("email", "emailErro", "Digite um email válido");
 });

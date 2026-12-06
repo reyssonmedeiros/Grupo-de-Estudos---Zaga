@@ -1,0 +1,107 @@
+<%
+// Dados provisórios (iguais aos do HTML antigo). Na Parte 9 virão do banco
+// via res.render('grupos', { membros }) e este bloco some.
+const membros = locals.membros || [
+    { iniciais: 'PQ', nome: 'Paquetá',        cargo: 'Líder',  horas: '5h 10min' },
+    { iniciais: 'JS', nome: 'João Silva',     cargo: 'Membro', horas: '4h 30min' },
+    { iniciais: 'MS', nome: 'Maria Souza',    cargo: 'Membro', horas: '4h 05min' },
+    { iniciais: 'PL', nome: 'Pedro Lima',     cargo: 'Membro', horas: '3h 50min' },
+    { iniciais: 'AF', nome: 'Ana Ferreira',   cargo: 'Membro', horas: '3h 20min' },
+    { iniciais: 'CL', nome: 'Carlos Lima',    cargo: 'Membro', horas: '3h 15min' },
+    { iniciais: 'RA', nome: 'Rafael Alves',   cargo: 'Membro', horas: '2h 55min' },
+    { iniciais: 'JC', nome: 'Juliana Costa',  cargo: 'Membro', horas: '2h 40min' },
+    { iniciais: 'BM', nome: 'Bruno Martins',  cargo: 'Membro', horas: '2h 20min' },
+    { iniciais: 'LS', nome: 'Larissa Santos', cargo: 'Membro', horas: '1h 55min' },
+];
+%>
+<%- include('partials/head', { titulo: 'Grupo', css: 'grupos' }) %>
+<body>
+
+    <%- include('partials/header', { menu: 'perfil', ativo: '/grupos' }) %>
+
+    <main class="container">
+
+        <section class="card group-header">
+
+            <div class="group-info">
+
+                <div class="group-icon">
+                    GZ
+                </div>
+
+                <div class="group-details">
+                    <h1>Grupo Zaga de Matemática</h1>
+
+                    <p class="description">
+                        Grupo colaborativo criado por alunos para compartilhar
+                        conhecimentos, resolver exercícios e manter uma rotina
+                        constante de estudos.
+                    </p>
+
+                    <p><strong>Líder:</strong> Paquetá</p>
+                </div>
+
+            </div>
+
+            <div class="group-actions">
+                <a href="/desafios" class="btn">Ir para Desafios</a>
+                <a href="/forum" class="btn">Ir para o Fórum</a>
+                <button class="btn">Editar Grupo</button>
+                <button class="btn">Sair do Grupo</button>
+            </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="card stat">
+                <h4>Membros</h4>
+                <h2><%= membros.length %></h2>
+            </div>
+
+            <div class="card stat">
+                <h4>Horas Estudadas Hoje</h4>
+                <h2>36h</h2>
+            </div>
+
+            <div class="card stat">
+                <h4>Desafios Concluídos</h4>
+                <h2>84</h2>
+            </div>
+
+        </section>
+
+        <section class="card members-section">
+
+            <h2>Membros do Grupo</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Avatar</th>
+                        <th>Nome</th>
+                        <th>Cargo</th>
+                        <th>Horas Hoje</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% membros.forEach((m) => { %>
+                    <tr>
+                        <td><div class="avatar"><%= m.iniciais %></div></td>
+                        <td><%= m.nome %></td>
+                        <td><%= m.cargo %></td>
+                        <td><%= m.horas %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

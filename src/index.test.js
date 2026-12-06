@@ -1,13 +1,3 @@
-// ============================================================
-// index.test.js — Testes de todas as operações CRUD
-// Integrantes:
-//   Reysson Medeiros Gomes de Brito
-//   Pedro Lucas Cavalcante dos Santos
-//   João Gabriel da Silva Gonzaga
-//
-// Como executar: node index.test.js
-// ============================================================
-
 const usuarioRepo   = require('./usuarioRepository');
 const grupoRepo     = require('./grupoRepository');
 const membroRepo    = require('./membroRepository');
