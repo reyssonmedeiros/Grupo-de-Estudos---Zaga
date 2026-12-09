@@ -8,7 +8,6 @@ const router = Router();
 router.get('/grupos/:idgrupo/membros',
   exigirLogin, ids('idgrupo'), c.listar);
 
-// :id = id da linha em Membro (não o id do usuário)
 router.patch('/grupos/:idgrupo/membros/:id/cargo',
   exigirLogin, ids('idgrupo', 'id'), validar('cargo'), c.alterarCargo);
 

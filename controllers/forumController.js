@@ -3,8 +3,6 @@ const usuarioRepo = require('../src/usuarioRepository');
 const { HttpError } = require('../middlewares/erros');
 const { acessoAoGrupo } = require('../middlewares/permissoes');
 
-// Forum.idgrupo e Comentarios.idpost são NULLABLE no schema. Um registro "solto"
-// (sem grupo) não tem como ter regra de acesso, então o tratamos como inexistente.
 async function carregarPost(idpost) {
   const post = await forumRepo.buscarPorId(idpost);
   if (!post || post.idgrupo == null) throw new HttpError(404, 'Post não encontrado');
@@ -18,8 +16,6 @@ async function carregarComentario(idcomentario) {
   return { comentario, post };
 }
 
-// Regras de conteúdo (decisão): EDITAR só o autor; EXCLUIR o autor ou um líder
-// do grupo (moderação). Líder não reescreve a fala dos outros.
 function exigirAutor(item, iduser) {
   if (item.iduser !== iduser) throw new HttpError(403, 'Apenas o autor pode editar este conteúdo');
 }
@@ -28,8 +24,6 @@ function exigirAutorOuLider(item, membro, iduser) {
     throw new HttpError(403, 'Apenas o autor ou um líder pode excluir este conteúdo');
   }
 }
-
-// ---------------- posts ----------------
 
 async function listarPosts(req, res) {
   await acessoAoGrupo(req.ids.idgrupo, req.iduser);
@@ -40,7 +34,7 @@ async function criarPost(req, res) {
   await acessoAoGrupo(req.ids.idgrupo, req.iduser);
   const id = await forumRepo.criarPost({
     idgrupo: req.ids.idgrupo,
-    iduser: req.iduser,           // autor = quem está logado, nunca vem do corpo
+    iduser: req.iduser,
     topico: req.dados.topico,
     mensagem: req.dados.mensagem,
   });
@@ -59,7 +53,7 @@ async function buscarPost(req, res) {
 
 async function atualizarPost(req, res) {
   const post = await carregarPost(req.ids.id);
-  await acessoAoGrupo(post.idgrupo, req.iduser);   // quem saiu do grupo não edita mais
+  await acessoAoGrupo(post.idgrupo, req.iduser);
   exigirAutor(post, req.iduser);
   await forumRepo.atualizarPost(post.idpost, {
     topico: req.dados.topico !== undefined ? req.dados.topico : post.topico,
@@ -72,11 +66,9 @@ async function deletarPost(req, res) {
   const post = await carregarPost(req.ids.id);
   const { membro } = await acessoAoGrupo(post.idgrupo, req.iduser);
   exigirAutorOuLider(post, membro, req.iduser);
-  await forumRepo.deletarPost(post.idpost);        // comentários saem em cascata
+  await forumRepo.deletarPost(post.idpost);
   res.status(204).end();
 }
-
-// ---------------- comentários ----------------
 
 async function listarComentarios(req, res) {
   const post = await carregarPost(req.ids.id);

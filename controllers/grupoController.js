@@ -3,17 +3,13 @@ const membroRepo = require('../src/membroRepository');
 const { HttpError } = require('../middlewares/erros');
 const { acessoAoGrupo } = require('../middlewares/permissoes');
 
-// O código de convite é a "chave" de entrada no grupo. Só quem já é membro o vê;
-// caso contrário a listagem pública de grupos permitiria entrar em qualquer um.
 const semCodigo = ({ codigo_convite, ...resto }) => resto;
 
-// Todos os grupos (para descoberta), sem o código de convite.
 async function listarTodos(req, res) {
   const grupos = await grupoRepo.listarTodos();
   res.json({ grupos: grupos.map(semCodigo) });
 }
 
-// Grupos dos quais o usuário logado participa (inclui o código de convite).
 async function listarMeus(req, res) {
   res.json({ grupos: await grupoRepo.listarPorUsuario(req.iduser) });
 }
@@ -21,9 +17,6 @@ async function listarMeus(req, res) {
 async function criar(req, res) {
   const { nome, descricao = null } = req.dados;
 
-  // grupoRepository gera o código com Math.random() e a coluna é UNIQUE; numa
-  // colisão rara o INSERT falha com ER_DUP_ENTRY. Tentamos de novo (até 3x) —
-  // seguro, pois a colisão ocorre no INSERT do grupo, antes de qualquer Membro.
   let criado;
   for (let tentativa = 1; ; tentativa++) {
     try {
@@ -49,7 +42,6 @@ async function buscar(req, res) {
   });
 }
 
-// Editar nome/descrição: qualquer líder.
 async function atualizar(req, res) {
   const { grupo } = await acessoAoGrupo(req.ids.idgrupo, req.iduser, { lider: true });
   const d = req.dados;
@@ -60,8 +52,6 @@ async function atualizar(req, res) {
   res.json({ grupo: await grupoRepo.buscarPorId(grupo.idgrupo) });
 }
 
-// Excluir o grupo apaga em cascata membros, posts, comentários e desafios.
-// Por ser irreversível, é restrito ao CRIADOR (não a qualquer líder).
 async function deletar(req, res) {
   await acessoAoGrupo(req.ids.idgrupo, req.iduser, { criador: true });
   await grupoRepo.deletar(req.ids.idgrupo);
@@ -69,7 +59,6 @@ async function deletar(req, res) {
 }
 
 async function entrar(req, res) {
-  // Códigos são gerados em MAIÚSCULAS; normalizamos para tolerar digitação.
   const grupo = await grupoRepo.buscarPorCodigo(req.dados.codigo.toUpperCase());
   if (!grupo) throw new HttpError(404, 'Código de convite inválido');
 

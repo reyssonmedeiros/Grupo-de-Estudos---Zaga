@@ -3,12 +3,8 @@ const { HttpError } = require('../middlewares/erros');
 const { acessoAoGrupo } = require('../middlewares/permissoes');
 const { hoje } = require('../utils/datas');
 
-// Nada no sistema muda `status` sozinho (não há job agendado), então o fazemos
-// "preguiçosamente": ao LER desafios, qualquer um ainda 'ativo' cujo prazo já
-// passou (prazodata < hoje; o próprio dia do prazo ainda vale) é marcado como
-// 'expirado' via desafioRepo.expirar. Idempotente, então é seguro num GET.
 async function aplicarExpiracao(desafios) {
-  const dataHoje = hoje();   // 'YYYY-MM-DD' — comparável como string
+  const dataHoje = hoje();
   for (const d of desafios) {
     if (d.status === 'ativo' && d.prazodata && d.prazodata < dataHoje) {
       await desafioRepo.expirar(d.iddesafio);
@@ -18,14 +14,12 @@ async function aplicarExpiracao(desafios) {
   return desafios;
 }
 
-// Idem fórum: Desafios.idgrupo é NULLABLE; sem grupo não há regra de acesso.
 async function carregar(iddesafio) {
   const d = await desafioRepo.buscarPorId(iddesafio);
   if (!d || d.idgrupo == null) throw new HttpError(404, 'Desafio não encontrado');
   return d;
 }
 
-// Ler: qualquer membro. Criar/editar/expirar/excluir: apenas líderes.
 async function listar(req, res) {
   await acessoAoGrupo(req.ids.idgrupo, req.iduser);
   const desafios = await desafioRepo.listarPorGrupo(req.ids.idgrupo);
@@ -60,8 +54,6 @@ async function atualizar(req, res) {
     mensagem: d.mensagem !== undefined ? d.mensagem : desafio.mensagem,
     prazodata: d.prazodata !== undefined ? d.prazodata : desafio.prazodata,
   });
-  // Limitação: desafioRepository não tem "reativar". Se o status já é 'expirado',
-  // mudar o prazo para o futuro NÃO o reativa.
   res.json({ desafio: await desafioRepo.buscarPorId(desafio.iddesafio) });
 }
 

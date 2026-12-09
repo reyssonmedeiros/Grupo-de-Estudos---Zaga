@@ -12,12 +12,6 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
 
-  // MUDANÇA: colunas DATE passam a voltar como string 'YYYY-MM-DD' em vez de
-  // objeto Date. Motivo: um Date é serializado em JSON como instante UTC
-  // ("2025-05-14T03:00:00.000Z"), o que pode exibir o dia errado dependendo do
-  // fuso do cliente. Com string o valor chega ao front exatamente como está no
-  // banco, e comparar prazos/datas na API vira comparação simples de strings.
-  // DATETIME (ex.: Forum.data) continua como Date, pois ali o instante importa.
   dateStrings: ['DATE'],
 });
 

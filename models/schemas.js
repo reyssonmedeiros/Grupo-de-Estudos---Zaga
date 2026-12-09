@@ -1,16 +1,6 @@
-// Schemas JSON (ajv) de entrada da API. Espelham as regras que o front já aplica
-// em formularios.js — mas o servidor NUNCA deve confiar só na validação do
-// navegador, então elas são reaplicadas aqui.
-//
-// `x-erro` é uma anotação nossa: mensagem amigável em pt-BR usada no lugar da
-// mensagem genérica do ajv (ver middlewares/validar.js).
-
 const texto = (max, extra = {}) => ({ type: 'string', minLength: 1, maxLength: max, ...extra });
 const textoOuNulo = (max) => ({ type: ['string', 'null'], maxLength: max });
 
-// Mesmas regras de senhaForte() do front (≥8, maiúscula, minúscula, número,
-// especial — mesmo conjunto de especiais). maxLength 72: o bcrypt só considera
-// os 72 primeiros bytes, então senhas maiores dariam falsa sensação de segurança.
 const senha = {
   type: 'string',
   minLength: 8,
@@ -29,8 +19,6 @@ const hora = {
   'x-erro': 'Use o formato HH:MM',
 };
 
-// Versão "PATCH-like" de um schema: todos os campos opcionais, mas ao menos um.
-// Usada nos PUT, que aceitam atualização parcial (o controller mescla com o atual).
 function parcial(schema) {
   const { required, ...resto } = schema;
   return { ...resto, minProperties: 1 };
@@ -55,7 +43,7 @@ const login = {
   required: ['email', 'senha'],
   additionalProperties: false,
   properties: {
-    email: texto(100),   // sem format: login não deve "ensinar" o que é um e-mail válido
+    email: texto(100),
     senha: texto(128),
   },
 };

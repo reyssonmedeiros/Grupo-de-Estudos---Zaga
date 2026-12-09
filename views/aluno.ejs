@@ -1,7 +1,4 @@
 <%
-// `usuario` vem do middleware (sessão); `resumo` e `atividades` do paginasController.
-// Iniciais para o avatar: 1ª letra do primeiro e do último nome ("Maria Souza" -> "MS");
-// nome único usa as duas primeiras letras ("Paquetá" -> "PA").
 const palavras = usuario.nome.trim().split(/\s+/).filter(Boolean);
 const iniciais = (palavras.length > 1
     ? palavras[0][0] + palavras[palavras.length - 1][0]

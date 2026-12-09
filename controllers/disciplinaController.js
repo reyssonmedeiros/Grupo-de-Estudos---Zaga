@@ -1,9 +1,6 @@
 const disciplinaRepo = require('../src/disciplinaRepository');
 const { HttpError } = require('../middlewares/erros');
 
-// Disciplinas são PESSOAIS (cada usuário tem as suas). Quando a disciplina
-// existe mas é de outra pessoa, respondemos 404 — e não 403 — para não revelar
-// que aquele id existe.
 async function minha(id, iduser) {
   const d = await disciplinaRepo.buscarPorId(id);
   if (!d || d.iduser !== iduser) throw new HttpError(404, 'Disciplina não encontrada');
@@ -31,8 +28,6 @@ async function atualizar(req, res) {
 
 async function deletar(req, res) {
   await minha(req.ids.id, req.iduser);
-  // SessaoEstudo.disciplina é ON DELETE RESTRICT: se houver sessões registradas
-  // o banco recusa e o handler global devolve 409 (preserva o histórico).
   await disciplinaRepo.deletar(req.ids.id);
   res.status(204).end();
 }

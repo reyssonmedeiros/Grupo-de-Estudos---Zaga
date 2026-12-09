@@ -9,9 +9,6 @@ async function minha(id, iduser) {
   return s;
 }
 
-// A disciplina referenciada precisa ser do próprio usuário — senão alguém
-// poderia "pendurar" sessões na disciplina de outra pessoa (e travar a exclusão
-// dela por causa do RESTRICT).
 async function exigirDisciplinaMinha(iddisciplina, iduser) {
   const d = await disciplinaRepo.buscarPorId(iddisciplina);
   if (!d || d.iduser !== iduser) {
@@ -19,7 +16,6 @@ async function exigirDisciplinaMinha(iddisciplina, iduser) {
   }
 }
 
-// HH:MM:SS tem largura fixa, então comparar como string equivale a comparar horários.
 function validarHorario(inicio, termino) {
   if (inicio && termino && normalizarHora(termino) <= normalizarHora(inicio)) {
     throw new HttpError(400, 'Dados inválidos', [{ campo: 'horatermino', mensagem: 'O término deve ser depois do início' }]);
@@ -54,7 +50,6 @@ async function atualizar(req, res) {
   const atual = await minha(req.ids.id, req.iduser);
   const d = req.dados;
 
-  // Mescla com o registro atual (o repositório atualiza todas as colunas).
   const novo = {
     disciplina: d.disciplina !== undefined ? d.disciplina : atual.disciplina,
     data: d.data !== undefined ? d.data : atual.data,

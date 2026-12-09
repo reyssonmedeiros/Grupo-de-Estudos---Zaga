@@ -8,7 +8,6 @@ const menus = {
     desafios:  [['/', 'Início'], ['/aluno', 'Perfil'], ['/grupos', 'Grupos'], ['/desafios', 'Desafios']],
 };
 const logado = Boolean(locals.usuario);
-// Quem já entrou não vê "Cadastro/Entrar" na página inicial: vê o menu de usuário.
 const chave = (logado && locals.menu === 'inicio') ? 'perfil' : locals.menu;
 const itens = menus[chave] || [];
 %>

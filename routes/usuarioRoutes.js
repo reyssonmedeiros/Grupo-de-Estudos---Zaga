@@ -5,10 +5,8 @@ const c = require('../controllers/usuarioController');
 
 const router = Router();
 
-// Único endpoint público além do login: criar a própria conta.
 router.post('/', validar('cadastro'), c.cadastrar);
 
-// Daqui para baixo (dentro de /api/usuarios) tudo exige login.
 router.use(exigirLogin);
 router.get('/',       c.listar);
 router.get('/:id',    ids('id'), c.buscar);

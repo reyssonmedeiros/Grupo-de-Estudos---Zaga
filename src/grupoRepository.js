@@ -12,7 +12,6 @@ const grupoRepository = {
       'INSERT INTO Grupo (nome, descricao, idcriador, codigo_convite, data_criacao) VALUES (?, ?, ?, ?, CURRENT_DATE)',
       [nome, descricao, idcriador, codigo_convite]
     );
-    // Insere o criador como líder
     await db.execute(
       'INSERT INTO Membro (idgrupo, idmembro, cargo) VALUES (?, ?, ?)',
       [result.insertId, idcriador, 'lider']

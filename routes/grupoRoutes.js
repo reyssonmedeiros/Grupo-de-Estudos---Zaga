@@ -7,7 +7,6 @@ const router = Router();
 router.use(exigirLogin);
 
 router.get('/',       c.listarTodos);
-// Rotas fixas (/meus, /entrar) vêm ANTES de /:idgrupo para não serem lidas como id.
 router.get('/meus',   c.listarMeus);
 router.post('/entrar', validar('entrarGrupo'), c.entrar);
 router.post('/',      validar('grupo'), c.criar);
